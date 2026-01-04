@@ -1,0 +1,40 @@
+import React from "react";
+import logo from "../images/logo.png";
+import { useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
+const Navbar = () => {
+  const navigate = useNavigate();
+  const Location = useLocation();
+  return (
+    <>
+      <header className="w-full">
+        <nav className="shadow-md w-full h-10 bg-white flex justify-start items-center">
+          <img className="filter invert h-20 w-20 " src={logo} alt="logo" />
+        </nav>
+
+        <div className="box mt-4 ml-24 h-24 sm:w-3/4 w-1/2  border-b-2 border-gray-200">
+          <h2 className="font-bold sm:text-xl text-sm">Create Flashcard</h2>
+          <div className="flex justify-start mt-4">
+            <div
+              onClick={() => navigate("/")}
+              className={`cursor-pointer m-4 text-gray-400 border-b-2 rounded-sm p-[5px] sm:text-xl text-xs ${
+                Location.pathname === "/" ? "border-red-600" : ""
+              }`}
+            >
+              Create New
+            </div>
+            <div
+              onClick={() => navigate("/myflashcard")}
+              className={`cursor-pointer m-4 text-gray-400 border-b-2 rounded-sm p-[5px] sm:text-xl text-xs ${
+                Location.pathname === "/myflashcard" ? "border-red-600" : ""
+              }`}
+            >
+              My Flashcards
+            </div>
+          </div>
+        </div>
+      </header>
+    </>
+  );
+};
+export default Navbar;
